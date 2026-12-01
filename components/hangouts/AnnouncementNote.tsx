@@ -71,7 +71,7 @@ export default function AnnouncementNote({ a, noTilt, fullWidth, rsvpHighlight }
           <a href={a.image_url} target="_blank" rel="noopener noreferrer" className="hbn-photo" aria-label={`open the picture for ${a.title}`}>
             <span className="hbn-tape" aria-hidden="true" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={a.image_url} alt="" loading="lazy" />
+            <img src={a.image_url} alt="" loading="lazy" width="300" height="200" style={{ width: '100%', height: 'auto' }} />
           </a>
           <div className="hbn-content">{textContent}</div>
         </>

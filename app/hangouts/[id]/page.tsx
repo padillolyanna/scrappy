@@ -132,7 +132,7 @@ export default async function HangoutDetailPage({ params }: { params: Promise<{ 
             {(row as unknown as { cover_url?: string | null }).cover_url && (
               <a href={(row as unknown as { cover_url: string }).cover_url} target="_blank" rel="noopener noreferrer" className="hgd-photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={(row as unknown as { cover_url: string }).cover_url} alt={`picture for ${hangout.title}`} />
+                <img src={(row as unknown as { cover_url: string }).cover_url} alt={`picture for ${hangout.title}`} width="800" height="533" style={{ width: '100%', height: 'auto' }} />
               </a>
             )}
             <h1 className="hgd-title">{hangout.title}</h1>

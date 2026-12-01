@@ -80,7 +80,7 @@ function HangoutCard({ hangout, featured = false }: { hangout: Hangout; featured
       <div className="hgc-photo">
         {hangout.cover_url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={hangout.cover_url} alt="" loading="lazy" />
+          <img src={hangout.cover_url} alt="" loading="lazy" width="600" height="400" style={{ width: '100%', height: 'auto' }} />
         ) : (
           <div className="hgc-photo-empty" style={{ ['--cat' as string]: catColor }} aria-hidden="true"><span>✎ ♡ ✦</span></div>
         )}

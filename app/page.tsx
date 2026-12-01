@@ -1,6 +1,10 @@
 
-import TopMarquee from '@/components/landing/TopMarquee'
+import dynamic from 'next/dynamic'
 import { type FreshScrapbook } from '@/components/landing/FreshScrapbooks'
+
+// TopMarquee is a client-only animation (useState for pause). Dynamic import
+// splits it into its own chunk so it's not bundled with the page's initial JS.
+const TopMarquee = dynamic(() => import('@/components/landing/TopMarquee'))
 import Y2KHome, { Y2KShell } from '@/components/landing/y2k/Y2KHome'
 import Y2KDashboard from '@/components/landing/y2k/Y2KDashboard'
 import type { DashScrapbook } from '@/components/landing/DashboardScrapbooks'

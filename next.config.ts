@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
       dynamic: 0,
       static: 30,
     },
+    // Tree-shake named exports from large packages to reduce unused JS.
+    optimizePackageImports: ['@supabase/supabase-js', '@supabase/ssr'],
   },
   turbopack: {
     rules: {

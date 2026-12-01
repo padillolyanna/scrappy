@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import type { ReactNode } from 'react'
 import { SCRAPBOOK_COVERS } from '@/lib/types'
 import { BoothIllustration } from '@/components/landing/PhotoboothSection'
@@ -7,8 +8,16 @@ import type { TodayPrompt } from '@/components/landing/TodayOnScrappy'
 import CoverThumb from './CoverThumb'
 import Y2KTabs from './Y2KTabs'
 import Y2KHeader from './Y2KHeader'
-import Y2KTv from './Y2KTv'
 import { Gif, Px, Panel } from './Y2KPanel'
+
+// Y2KTv is a heavy animated component with 6 CSS scenes and useEffect timers.
+// Use dynamic import for code splitting — the TV chunk is only fetched when
+// the page is visited, not bundled into the shared layout JS.
+const Y2KTv = dynamic(() => import('./Y2KTv'), {
+  loading: () => (
+    <div className="y2kh-tv" aria-hidden="true" style={{ background: '#1a0a1e', borderRadius: 8, minHeight: 220 }} />
+  ),
+})
 
 /*
   Logged-out homepage, built like a 2005-2008 fan site: one bordered "site box",
