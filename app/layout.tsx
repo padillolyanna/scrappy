@@ -3,10 +3,17 @@ import "./globals.css";
 import Script from "next/script";
 import NavbarWrapper from "@/components/layout/NavbarWrapper";
 import AppWindow from "@/components/layout/AppWindow";
-// LazyClientWidgets uses ssr:false dynamic imports — must live in a 'use client'
-// file. Importing it here (a Server Component) is fine; the client boundary
-// is established inside that file.
 import LazyClientWidgets from "@/components/layout/LazyClientWidgets";
+import { Nunito, Cherry_Bomb_One, Pacifico, VT323, Caveat, Press_Start_2P, Chango, Silkscreen } from "next/font/google";
+
+const nunito = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "800", "900"], variable: "--font-nunito", display: "swap" });
+const cherryBombOne = Cherry_Bomb_One({ subsets: ["latin"], weight: ["400"], variable: "--font-cherry-bomb-one", display: "swap" });
+const pacifico = Pacifico({ subsets: ["latin"], weight: ["400"], variable: "--font-pacifico", display: "swap" });
+const vt323 = VT323({ subsets: ["latin"], weight: ["400"], variable: "--font-vt323", display: "swap" });
+const caveat = Caveat({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-caveat", display: "swap" });
+const pressStart2P = Press_Start_2P({ subsets: ["latin"], weight: ["400"], variable: "--font-press-start-2p", display: "swap" });
+const chango = Chango({ subsets: ["latin"], weight: ["400"], variable: "--font-chango", display: "swap" });
+const silkscreen = Silkscreen({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-silkscreen", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Scrappy — make Y2K scrapbook pages",
@@ -36,37 +43,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Primary fonts: non-blocking load with font-display:swap in URL */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Cherry+Bomb+One&display=swap"
-          rel="stylesheet"
-          media="print"
-          // @ts-expect-error onLoad fires when print sheet loads, then we swap to all
-          onLoad="this.media='all'"
-        />
-        {/* Remaining decorative fonts load after paint so they don't block render */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Pacifico&family=VT323&family=Caveat:wght@400;600;700&family=Press+Start+2P&family=Nunito:wght@400;600&family=Chango&family=Silkscreen&display=swap"
-          rel="stylesheet"
-          media="print"
-          // @ts-expect-error onLoad fires when print sheet loads, then we swap to all
-          onLoad="this.media='all'"
-        />
-        <noscript>
-          <link
-            href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Cherry+Bomb+One&display=swap"
-            rel="stylesheet"
-          />
-          <link
-            href="https://fonts.googleapis.com/css2?family=Pacifico&family=VT323&family=Caveat:wght@400;600;700&family=Press+Start+2P&family=Nunito:wght@400;600&family=Chango&family=Silkscreen&display=swap"
-            rel="stylesheet"
-          />
-        </noscript>
-      </head>
+    <html lang="en" className={`h-full ${nunito.variable} ${cherryBombOne.variable} ${pacifico.variable} ${vt323.variable} ${caveat.variable} ${pressStart2P.variable} ${chango.variable} ${silkscreen.variable}`}>
+      <head />
       <body className="min-h-full flex flex-col items-center py-4 px-2 relative">
         <noscript>
           <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MXCGJR2W" height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} />
