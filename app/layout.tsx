@@ -38,6 +38,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full">
       <head>
+        {/* AdSense — must be in <head> for site ownership verification */}
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1565639314627238" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Preload the two fonts that appear above the fold on every page */}
@@ -98,12 +100,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </AppWindow>
         <Mascot />
         <CookieConsent />
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1565639314627238"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
         <Script
           id="gtm"
           strategy="afterInteractive"
