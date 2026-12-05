@@ -17,6 +17,8 @@ export default function SignupPage() {
   const [success, setSuccess] = useState(false)
   const [usernameAvailable, setUsernameAvailable] = useState<boolean | null>(null)
   const [checkingUsername, setCheckingUsername] = useState(false)
+  const [honeypot, setHoneypot] = useState('')
+  const [loadedAt] = useState(() => Date.now())
   const router = useRouter()
 
   useEffect(() => {
@@ -42,6 +44,8 @@ export default function SignupPage() {
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault()
+    if (honeypot) return
+    if (Date.now() - loadedAt < 3000) return
     if (password !== confirmPassword) {
       setError("passwords don't match")
       return
@@ -211,6 +215,16 @@ export default function SignupPage() {
                   <Link href="/privacy" target="_blank" className="text-[#FF4FA3] hover:underline">Privacy Policy</Link>.
                 </span>
               </label>
+              <input
+                type="text"
+                name="website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }}
+              />
               <button
                 type="submit"
                 disabled={loading || usernameAvailable === false || !ageConfirmed}
