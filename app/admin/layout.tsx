@@ -15,6 +15,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       }}>
         <span style={{ color: '#6b7280', letterSpacing: '0.1em', marginRight: '16px' }}>SCRAPPY/ADMIN</span>
         <Link href="/admin" className="adm-nav-link">Dashboard</Link>
+        <Link href="/admin/users" className="adm-nav-link">Users</Link>
         <Link href="/admin/confessions" className="adm-nav-link">Confessions</Link>
         <Link href="/admin/hangouts" className="adm-nav-link">Hangouts</Link>
         <Link href="/admin/hangouts/announcements" className="adm-nav-link">Announcements</Link>
